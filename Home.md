@@ -1,9 +1,11 @@
 <h1 align="center">Fishtank Live Extended SDK (ftl-ext-sdk) Wiki</h1>
 
 <div align="center">
-    General-purpose SDK for building browser extensions and Tampermonkey/Greasemonkey userscripts for [fishtank.live](https://fishtank.live).
 
-    For installation and a quick-start example, see the [README on the main repo](https://github.com/BarryThePirate/ftl-ext-sdk).
+General-purpose SDK for building browser extensions and Tampermonkey/Greasemonkey userscripts for [fishtank.live](https://fishtank.live).
+
+For installation and a quick-start example, see the [README on the main repo](https://github.com/BarryThePirate/ftl-ext-sdk).
+
 </div>
 
 ## Modules
