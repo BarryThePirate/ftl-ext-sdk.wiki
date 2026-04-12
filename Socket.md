@@ -38,6 +38,12 @@ socket.disconnect();
 socket.getSocket();
 ```
 
+## Reconnect behaviour
+
+The primary socket has auto-reconnect **enabled** — Socket.IO will reconnect automatically on disconnect with backoff.
+
+Room sockets created via [`chat.rooms`](Chat-Rooms) have auto-reconnect **disabled**. If a room socket disconnects, it stays disconnected, and the consumer must call `chat.rooms.subscribe()` again to re-establish it. This is intentional — see [Chat Rooms](Chat-Rooms) for the full reasoning and recommended pattern.
+
 ## Known Events
 
 | Constant | Event Name | Description |

@@ -8,11 +8,12 @@
 - [Storage](Storage)
 - [Transport](Transport)
 - [React](React)
+- [Debug](Debug)
 
 **Chat**
+- [Chat Store](Chat-Store)
 - [Chat Messages](Chat-Messages)
 - [Chat Rooms](Chat-Rooms)
-- [Chat Observer](Chat-Observer)
 - [Chat Input](Chat-Input)
 
 **UI**

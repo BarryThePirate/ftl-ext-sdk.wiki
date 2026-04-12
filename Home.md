@@ -19,12 +19,13 @@ For installation and a quick-start example, see the [README on the main repo](ht
 - **[Storage](Storage)** — Namespaced localStorage wrapper
 - **[Transport](Transport)** — Cross-origin fetch layer
 - **[React](React)** — Walk the React fiber tree (advanced)
+- **[Debug](Debug)** — Toggle SDK lifecycle logging
 
 ### Chat
 
+- **[Chat Store](Chat-Store)** — Direct Zustand store access for filtering and modifying messages
 - **[Chat Messages](Chat-Messages)** — Normalised chat, TTS, and SFX events from Socket.IO
 - **[Chat Rooms](Chat-Rooms)** — Subscribe to Season Pass and Season Pass XL rooms
-- **[Chat Observer](Chat-Observer)** — Lightweight DOM-based chat observation
 - **[Chat Input](Chat-Input)** — Helpers for the chat input field
 
 ### UI
