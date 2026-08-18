@@ -17,3 +17,8 @@ player.video.getElement();
 player.video.toggleFullscreen();
 player.video.isFullscreen();
 ```
+
+`player.video` covers both the live HLS player and the site's VOD /
+archive player — see [[Dom]] `getVideoElement()` for how the focused
+player is located. Extension-owned videos (`[data-ftl-sdk]`) are
+never matched.

@@ -10,6 +10,9 @@
 - [React](React)
 - [Debug](Debug)
 
+**Archives**
+- [Archives](Archives)
+
 **Chat**
 - [Chat Store](Chat-Store)
 - [Chat Messages](Chat-Messages)

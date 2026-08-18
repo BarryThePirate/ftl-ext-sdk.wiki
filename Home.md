@@ -21,6 +21,10 @@ For installation and a quick-start example, see the [README on the main repo](ht
 - **[React](React)** — Walk the React fiber tree (advanced)
 - **[Debug](Debug)** — Toggle SDK lifecycle logging
 
+### Archives
+
+- **[Archives](Archives)** — Season archive listings, signed watch URLs, and schedule helpers
+
 ### Chat
 
 - **[Chat Store](Chat-Store)** — Direct Zustand store access for filtering and modifying messages
