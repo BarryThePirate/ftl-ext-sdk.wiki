@@ -60,6 +60,31 @@ The module therefore works in two frames:
 - **Stamp frame** (`parseShowTime`, `formatShowClock`, `formatShowDate`): the UTC timestamps as written. Use this for all scheduling math, and **always** use `formatShowDate()` to pick a day folder — the archive's `days` listings are stamp dates.
 - **House frame** (`parseHouseTime`, `formatHouseClock`, `formatHouseDate`): real `America/New_York` local time, DST-aware (season 3 spans the November 2024 clock change). Use this for anything a human reads — clocks, day pickers, day numbers.
 
+## Share codes
+
+A share code pins a moment in a season to a compact, human-readable string that means the same real moment for everyone:
+
+```
+FTL1-s03-D11-1817-kitchen
+└┬─┘ └┬┘ └┬┘ └┬─┘ └──┬──┘
+ver season day HHMM  room (optional — omit to land on the camera grid)
+```
+
+Day and time are **house time** (24-hour), so a code reads naturally in chat *and* resolves to one absolute moment. Codes also travel as links via the URL fragment — `https://fishtank.live/#FTL1-s03-D11-1817-kitchen` — which never reaches the server; client-side tools pick it up.
+
+```js
+archives.buildShareCode({ season: 's03', day: 11, time: '18:17', room: 'kitchen' });
+// 'FTL1-s03-D11-1817-kitchen'
+
+archives.parseShareCode('https://fishtank.live/#ftl1-S03-D11-1817-KITCHEN');
+// { season: 's03', day: 11, time: '18:17', room: 'kitchen' } — case/link tolerant
+
+archives.shareUrl('FTL1-s03-D11-1817-kitchen');
+// 'https://fishtank.live/#FTL1-s03-D11-1817-kitchen'
+```
+
+`parseShareCode` validates shape only (day ≥ 1, valid clock time); whether the season/day/room actually exist is the caller's job via the listings.
+
 ## Thumbnails
 
 Pre-generated JPEG frames exist on the public CDN (no auth, no token) at `https://cdn.fishtank.live/archive-thumbnails/primary/{room}/{day}/{videoId}/{N}.jpg` — one frame per **5 seconds** of footage, `N` counting from 0. The site uses them as grid previews and video posters. `thumbnailUrl(fileNameOrId, offsetSeconds)` builds the URL for a given moment.
