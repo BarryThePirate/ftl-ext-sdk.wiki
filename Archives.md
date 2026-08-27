@@ -65,22 +65,22 @@ The module therefore works in two frames:
 A share code pins a moment in a season to a compact, human-readable string that means the same real moment for everyone:
 
 ```
-FTL1-s03-D11-1817-kitchen
-└┬─┘ └┬┘ └┬┘ └┬─┘ └──┬──┘
-ver season day HHMM  room (optional — omit to land on the camera grid)
+FTL1-s03-D11-181745-kitchen
+└┬─┘ └┬┘ └┬┘ └─┬──┘ └──┬──┘
+ver season day HHMMSS room (optional — omit to land on the camera grid)
 ```
 
-Day and time are **house time** (24-hour), so a code reads naturally in chat *and* resolves to one absolute moment. Codes also travel as links via the URL fragment — `https://fishtank.live/#FTL1-s03-D11-1817-kitchen` — which never reaches the server; client-side tools pick it up.
+Day and time are **house time** (24-hour), so a code reads naturally in chat *and* resolves to one absolute moment. The seconds pair is optional on parse (a 4-digit `HHMM` code resolves to `:00`) but always emitted by `buildShareCode` given a full time. Codes also travel as links via the URL fragment — `https://fishtank.live/#FTL1-s03-D11-181745-kitchen` — which never reaches the server; client-side tools pick it up.
 
 ```js
-archives.buildShareCode({ season: 's03', day: 11, time: '18:17', room: 'kitchen' });
-// 'FTL1-s03-D11-1817-kitchen'
+archives.buildShareCode({ season: 's03', day: 11, time: '18:17:45', room: 'kitchen' });
+// 'FTL1-s03-D11-181745-kitchen'
 
-archives.parseShareCode('https://fishtank.live/#ftl1-S03-D11-1817-KITCHEN');
-// { season: 's03', day: 11, time: '18:17', room: 'kitchen' } — case/link tolerant
+archives.parseShareCode('https://fishtank.live/#ftl1-S03-D11-181745-KITCHEN');
+// { season: 's03', day: 11, time: '18:17:45', room: 'kitchen' } — case/link tolerant
 
-archives.shareUrl('FTL1-s03-D11-1817-kitchen');
-// 'https://fishtank.live/#FTL1-s03-D11-1817-kitchen'
+archives.shareUrl('FTL1-s03-D11-181745-kitchen');
+// 'https://fishtank.live/#FTL1-s03-D11-181745-kitchen'
 ```
 
 `parseShareCode` validates shape only (day ≥ 1, valid clock time); whether the season/day/room actually exist is the caller's job via the listings.
